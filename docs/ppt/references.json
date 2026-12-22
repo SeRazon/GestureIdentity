@@ -1,0 +1,100 @@
+{
+  "references": [
+    {
+      "id": 1,
+      "fact": "系统采用 PySide6、MediaPipe 与 SQLite，本地完成姿态、人脸和物体推理；生产链路不加载 PyTorch。",
+      "sources": [{"source": "软件开发文档.docx", "locator": "摘要、2.1、6.1", "evidence": "基于 PySide6、MediaPipe 与 SQLite 的本地视觉桌面软件；生产链路不加载 PyTorch。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 2,
+      "fact": "软件提供实时坐姿提示、持续异常提醒、异常时段、历史趋势、CSV 导出和本地视频物体检测。",
+      "sources": [{"source": "软件开发文档.docx", "locator": "摘要、1.1", "evidence": "提供持续异常提醒、异常时段记录、历史趋势与数据导出；同时支持本地视频的 EfficientDet-Lite0 物体检测。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 3,
+      "fact": "全身模式要求头部、双肩、双髋可靠；上半身模式仅评估颈肩；无人或无效画面不评分、不累计有效帧。",
+      "sources": [{"source": "backend/services/pose_features.py；backend/services/evaluator/posture.py", "locator": "可见性判断与评估逻辑", "evidence": "全身与上半身采用分级可见性；零可见性坐标不参与角度计算，无人状态重置持续异常。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 4,
+      "fact": "FaceLandmarker 用于真实人脸入场校验，表情分析可关闭且不参与坐姿评分。",
+      "sources": [{"source": "desktop/workers/vision_worker.py；backend/services/face_expression.py", "locator": "人脸入场与表情分支", "evidence": "未通过真实人脸入场时 view 置为 none；enable_expression 仅控制可选表情。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 5,
+      "fact": "连续异常按开始、结束、类型与严重程度聚合；通知冷却和异常持续时间分开处理。",
+      "sources": [{"source": "backend/services/session_service.py；backend/services/evaluator/base.py", "locator": "episode 聚合与通知状态", "evidence": "会话服务批量保存异常时段；评估器分别处理持续异常与提醒冷却。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 6,
+      "fact": "SQLite schema 2 启用外键、WAL 和 busy timeout；平均标准率按有效帧加权，无有效帧显示为空。",
+      "sources": [{"source": "backend/database.py", "locator": "schema 2、统计查询与在线备份", "evidence": "schema_version=2；统计仅筛选已结束坐姿记录，平均标准率按有效帧加权。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 7,
+      "fact": "物体识别使用 EfficientDet-Lite0、COCO 80 类和 0.40 阈值，默认每两帧检测一次，支持暂停与拖动 seek。",
+      "sources": [{"source": "backend/services/object_detector.py；desktop/workers/object_worker.py", "locator": "检测配置与视频控制", "evidence": "置信度阈值 0.40，默认隔帧检测；暂停停止推进，进度变化显式 seek。"}],
+      "kind": "direct",
+      "status": "当前实现"
+    },
+    {
+      "id": 8,
+      "fact": "30 秒真实摄像头基线实际用时 35.719 秒，预览中位数 31 FPS，推理 P50/P95 为 31.0/46.5 ms，内存峰值 268.301 MiB，采集 838 帧、真实丢帧 2、错误 0。",
+      "sources": [{"source": "build/performance/camera_benchmark.json", "locator": "完整 JSON", "evidence": "requested_seconds=30；elapsed_seconds=35.719；preview_fps_median=31.0；inference_latency_p50_ms=31.0；p95=46.5；memory_rss_mib_max=268.301；captured_frames=838；dropped_frames=2；errors=[]。"}],
+      "kind": "direct",
+      "status": "本机 30 秒基线，不是长时验收"
+    },
+    {
+      "id": 9,
+      "fact": "最近一次完整发布门禁通过 39 项自动化测试、打包后隔离 selftest 和中文路径 selftest。",
+      "sources": [{"source": "build/release/01_pytest.log；dist/release_manifest.json", "locator": "测试结果与发布清单", "evidence": "39 passed；packaged_selftest=passed；chinese_path_selftest=passed。"}],
+      "kind": "direct",
+      "status": "已完成发布"
+    },
+    {
+      "id": 10,
+      "fact": "便携 ZIP 为 172362436 字节，代码 ZIP 为 24782120 字节；二者均已记录 SHA256。",
+      "sources": [{"source": "dist/release_manifest.json", "locator": "files[1]、files[2]", "evidence": "GestureIdentity-3.0.0-Windows.zip bytes=172362436；完整软件代码.zip bytes=24782120。"}],
+      "kind": "direct",
+      "status": "2026-12-13 发布门禁产物；最终课程封装前需重建代码包"
+    },
+    {
+      "id": 11,
+      "fact": "物体演示原始实录为 70.005 秒、699 帧，由 Qt MainWindow.grab 仅抓取软件窗口。",
+      "sources": [{"source": "docs/video/raw/object_demo.json；docs/video/raw/object_demo.mp4", "locator": "完整 JSON 与视频", "evidence": "frames=699；elapsed_seconds=70.005；source=Qt MainWindow.grab；desktop and other windows excluded。"}],
+      "kind": "direct",
+      "status": "真实原始素材，尚未作为完整课程演示成片"
+    },
+    {
+      "id": 12,
+      "fact": "约 10 分钟无人实测中 valid_frames=0、提醒为 0，测试场次已按编号清理，数据库 integrity_check=ok。",
+      "sources": [{"source": "真实摄像头验收与 SQLite 查询（2026-12-13）", "locator": "空房间实测", "evidence": "无人场景保持 0 提醒、无有效标准率，valid_frames=0；清理明确测试场次后 integrity_check=ok。"}],
+      "kind": "direct",
+      "status": "已完成空房间场景"
+    },
+    {
+      "id": 13,
+      "fact": "真人正面纠正、多人交叉、遮挡、低光、摄像头物理断连和另一台干净 Windows 机器仍缺少完整验收证据。",
+      "sources": [{"source": "软件开发文档.docx", "locator": "七、测试与实测结果末段", "evidence": "上述场景仍需要对应实景证据，不能以合成测试替代。"}],
+      "kind": "direct",
+      "status": "当前验收边界"
+    }
+  ],
+  "gaps": [
+    "组长与三名成员的真实姓名、专业、学号、本人分工和心得未提供。",
+    "长时稳定性测试正在重跑，最终 PPT 不提前宣称通过。",
+    "真人坐姿纠正视频需要真实实景素材，不用合成骨架冒充。"
+  ]
+}

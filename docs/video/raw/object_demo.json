@@ -1,0 +1,9 @@
+{
+  "frames": 699,
+  "elapsed_seconds": 70.005,
+  "average_capture_fps": 9.985,
+  "width": 1920,
+  "height": 1009,
+  "scenario": "object",
+  "source": "Qt MainWindow.grab(); desktop and other windows excluded"
+}

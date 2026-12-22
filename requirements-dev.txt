@@ -1,0 +1,8 @@
+# 测试与发布工具，不是终端用户运行依赖
+-r requirements-desktop.txt
+pytest==9.0.2
+pytest-qt==4.5.0
+PyInstaller==6.22.3
+psutil==7.2.2
+python-docx==1.2.0
+lxml==6.2.1

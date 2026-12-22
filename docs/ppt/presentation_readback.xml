@@ -1,0 +1,1343 @@
+<presentation id="TqHwssG8TlwffSdf9Iwcm0Jxnid" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>GestureIdentity 坐姿监测与物体识别——课程答辩</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pUU">
+    <style>
+      <fill id="fUU">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="370" height="28" topLeftX="56" topLeftY="60" type="text" id="bcz">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GESTUREIDENTITY · COURSE DEFENSE</p>
+        </content>
+      </shape>
+      <shape width="390" height="150" topLeftX="56" topLeftY="128" type="text" id="bcp">
+        <content verticalAlign="top" fontSize="48" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>坐姿监测与</p>
+          <p>物体识别系统</p>
+        </content>
+      </shape>
+      <line id="bcA" startX="56" startY="294" endX="400.00145348530145" endY="294">
+        <border color="rgba(122, 32, 44, 1)" width="3"/>
+      </line>
+      <shape width="380" height="74" topLeftX="56" topLeftY="320" type="text" id="bcR">
+        <content verticalAlign="top" fontSize="20" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>实时坐姿纠正 · 久坐习惯复盘</p>
+          <p>本地视频识别 · 可复现交付</p>
+        </content>
+      </shape>
+      <shape width="370" height="26" topLeftX="56" topLeftY="446" type="text" id="bcq">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>课程项目答辩 · 2026 年 12 月</p>
+        </content>
+      </shape>
+      <line id="bcx" startX="458" startY="62" endX="458.00000000000006" endY="468.0012315252258">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <img id="bcs" src="SjDkb2caDoxxCsxH1XacimCnnXd" width="416" height="260" topLeftX="488" topLeftY="130">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+      </img>
+      <shape width="416" height="42" topLeftX="488" topLeftY="424" type="text" id="bcG">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="center">
+          <p>PySide6 + MediaPipe + SQLite · Windows 桌面版</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bfO">
+      <content>
+        <p>各位老师好，我们的项目是 GestureIdentity，一套运行在 Windows 本地的坐姿监测与物体识别软件。</p>
+        <p>系统使用普通摄像头提供坐姿提示，并支持历史复盘和本地视频识别。</p>
+        <p>接下来重点介绍核心方法、真实界面、工程实现和测试证据。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUB">
+    <style>
+      <fill id="fUB">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bfg">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>01 · 问题与目标</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bfJ">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>从“能运行”到“可信地使用”</p>
+        </content>
+      </shape>
+      <line id="bfi" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <table id="bfx" width="840" height="288" topLeftX="56" topLeftY="140">
+        <colgroup>
+          <col span="1" width="210"/>
+          <col span="1" width="330"/>
+          <col span="1" width="300"/>
+        </colgroup>
+        <tr height="42">
+          <td id="bfz">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>真实使用问题</p>
+            </content>
+          </td>
+          <td id="bfA">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>设计与修复</p>
+            </content>
+          </td>
+          <td id="bfv">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>形成的证据</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="82">
+          <td id="bfZ">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>无人或关键点不足仍可能产生分数</p>
+            </content>
+          </td>
+          <td id="bfu">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>可见性分级、人脸入场、预览与记录隔离</p>
+            </content>
+          </td>
+          <td id="bfq">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>无人不计分；无有效帧显示“—”</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="82">
+          <td id="bfs">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>持续异常被逐帧重复提醒</p>
+            </content>
+          </td>
+          <td id="bfK">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>持续时间与通知冷却分离，异常聚合为时段</p>
+            </content>
+          </td>
+          <td id="bfB">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>异常开始、结束、类型可回看</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="82">
+          <td id="bfh">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>不同场次平均值口径不一致</p>
+            </content>
+          </td>
+          <td id="bfa">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>仅统计已结束坐姿记录，按有效帧加权</p>
+            </content>
+          </td>
+          <td id="bfp">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>历史、趋势、详情与 CSV 使用统一口径</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <line id="bfe" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bfW">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bfM">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>02 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bfL">
+      <content>
+        <p>项目改造首先处理影响可信度的问题，而不是堆叠展示功能。</p>
+        <p>无人不评分、异常不重复、统计口径统一，分别对应正确性、提醒体验和历史复盘。</p>
+        <p>这些目标都能映射到代码逻辑和实际测试证据。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUr">
+    <style>
+      <fill id="fUr">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bfr">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>01 · 需求与范围</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bft">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>功能围绕“即时纠正”和“事后复盘”展开</p>
+        </content>
+      </shape>
+      <line id="bfF" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="360" height="42" topLeftX="60" topLeftY="132" type="text" id="bfT">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>坐姿监测主流程</p>
+        </content>
+      </shape>
+      <shape width="360" height="200" topLeftX="60" topLeftY="182" type="text" id="bfE">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>开启摄像头并确认识别状态</p>
+          <p>主动开始记录，接收持续异常提示</p>
+          <p>结束后保存异常时段与有效帧统计</p>
+          <p>在记录页复盘，按需导出 CSV 或备份</p>
+        </content>
+      </shape>
+      <line id="bfP" startX="452" startY="138" endX="452" endY="446.0016233723452">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <img id="bfj" src="Z0HYblRBToz8VsxuGPBcbc6mnhc" width="396.8" height="248" topLeftX="494.6" topLeftY="136">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+      </img>
+      <shape width="414" height="62" topLeftX="486" topLeftY="394" type="text" id="bfo">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>本地视频物体检测</p>
+          <p>暂停、拖动、继续与取消共享同一状态机</p>
+        </content>
+      </shape>
+      <line id="bfD" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bfw">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bfY">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>03 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bfV">
+      <content>
+        <p>坐姿功能从开启摄像头开始，但只有用户主动开始记录后才写入正式统计。</p>
+        <p>记录结束后可以查看趋势、异常时段并导出数据。</p>
+        <p>物体识别是独立的本地视频链路，不与摄像头记录争抢同一会话状态。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUm">
+    <style>
+      <fill id="fUm">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bfQ">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>02 · 总体设计</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bfk">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>分层解耦，让采集、推理、评估与存储各自可验证</p>
+        </content>
+      </shape>
+      <line id="byI" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="142" height="76" topLeftX="58" topLeftY="180" presetHandlers="0" type="rect" id="byO">
+        <fill>
+          <fillColor color="rgba(240, 242, 244, 1)"/>
+        </fill>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="126" height="42" topLeftX="66" topLeftY="199" type="text" id="byj">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="center">
+          <p>摄像头 / 视频</p>
+        </content>
+      </shape>
+      <shape width="142" height="76" topLeftX="234" topLeftY="180" presetHandlers="0" type="rect" id="bfR">
+        <fill>
+          <fillColor color="rgba(240, 242, 244, 1)"/>
+        </fill>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="126" height="42" topLeftX="242" topLeftY="199" type="text" id="bfl">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="center">
+          <p>采集与调度</p>
+        </content>
+      </shape>
+      <shape width="174" height="76" topLeftX="410" topLeftY="180" presetHandlers="0" type="rect" id="bfd">
+        <fill>
+          <fillColor color="rgba(240, 242, 244, 1)"/>
+        </fill>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="158" height="42" topLeftX="418" topLeftY="199" type="text" id="byy">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="center">
+          <p>姿态 / 人脸 / 物体</p>
+        </content>
+      </shape>
+      <shape width="142" height="76" topLeftX="610" topLeftY="180" presetHandlers="0" type="rect" id="byC">
+        <fill>
+          <fillColor color="rgba(240, 242, 244, 1)"/>
+        </fill>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="126" height="42" topLeftX="618" topLeftY="199" type="text" id="byV">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="center">
+          <p>规则评估</p>
+        </content>
+      </shape>
+      <shape width="142" height="76" topLeftX="786" topLeftY="180" presetHandlers="0" type="rect" id="bfn">
+        <fill>
+          <fillColor color="rgba(240, 242, 244, 1)"/>
+        </fill>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="126" height="42" topLeftX="794" topLeftY="199" type="text" id="bfb">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="center">
+          <p>界面与 SQLite</p>
+        </content>
+      </shape>
+      <line id="byf" startX="200" startY="218" endX="234.0147027033899" endY="218">
+        <border color="rgba(122, 32, 44, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="byc" startX="376" startY="218" endX="410.0147027033899" endY="218">
+        <border color="rgba(122, 32, 44, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="byH" startX="584" startY="218" endX="610.0192236625154" endY="218">
+        <border color="rgba(122, 32, 44, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="byo" startX="752" startY="218" endX="786.0147027033898" endY="218">
+        <border color="rgba(122, 32, 44, 1)"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <shape width="500" height="32" topLeftX="58" topLeftY="132" type="text" id="bfm">
+        <content verticalAlign="top" fontSize="20" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>输入到输出的五条职责边界</p>
+        </content>
+      </shape>
+      <shape width="846" height="116" topLeftX="58" topLeftY="294" type="text" id="bfS">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>采集线程只保留最新摄像头帧；推理线程按消费能力处理。</p>
+          <p>页面负责交互，业务服务负责评估，数据层负责会话与异常时段。</p>
+          <p>模型管理、日志诊断和发布门禁作为独立工程能力支撑运行。</p>
+        </content>
+      </shape>
+      <shape width="846" height="30" topLeftX="58" topLeftY="434" type="text" id="bfX">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>生产链路不加载 PyTorch；正常运行不隐式下载模型。</p>
+        </content>
+      </shape>
+      <line id="byN" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="byU">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="byr">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>04 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bfG">
+      <content>
+        <p>系统采用表现层、协调层、业务层、数据层和工程层的分层结构。</p>
+        <p>摄像头采集和推理解耦，只保留最新帧，避免处理不及时造成队列无限增长。</p>
+        <p>这样的拆分也让线程、统计、模型和页面可以分别测试。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUX">
+    <style>
+      <fill id="fUX">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="byW">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>02 · 核心方法</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="byM">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>坐姿评估先看可见性，再计算指标</p>
+        </content>
+      </shape>
+      <line id="byF" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <table id="byE" width="840" height="258" topLeftX="56" topLeftY="132">
+        <colgroup>
+          <col span="1" width="180"/>
+          <col span="2" width="330"/>
+        </colgroup>
+        <tr height="42">
+          <td id="byY">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>识别状态</p>
+            </content>
+          </td>
+          <td id="byK">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>必要条件</p>
+            </content>
+          </td>
+          <td id="byB">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>统计与界面行为</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="72">
+          <td id="byh">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>全身</p>
+            </content>
+          </td>
+          <td id="bya">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>头部、双肩、双髋达到可见性要求</p>
+            </content>
+          </td>
+          <td id="byt">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>计算全部适用指标并进入有效帧统计</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="72">
+          <td id="byT">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>上半身</p>
+            </content>
+          </td>
+          <td id="byv">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>头部与双肩可靠，髋部不足</p>
+            </content>
+          </td>
+          <td id="byZ">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>仅评估颈肩；其余指标显示“—”</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="72">
+          <td id="byu">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>无人 / 无效</p>
+            </content>
+          </td>
+          <td id="byw">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>人脸未入场或关键部位不足</p>
+            </content>
+          </td>
+          <td id="byP">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>不评分、不累计有效帧、不延续异常计时</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <shape width="840" height="52" topLeftX="60" topLeftY="426" type="text" id="byL">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>人脸用于真实入场校验；可选表情不参与坐姿评分。</p>
+          <p>高低肩等指标按人体尺度归一，降低远近变化的影响。</p>
+        </content>
+      </shape>
+      <line id="byg" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="byJ">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="byD">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>05 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bye">
+      <content>
+        <p>系统不会把模型输出的所有关键点直接用于评分，而是先判断全身、上半身或无效状态。</p>
+        <p>只拍到上半身时，仅显示有依据的颈肩指标，不补造髋部或骨盆数据。</p>
+        <p>人脸入场用于过滤衣物等姿态误检；关闭表情不会关闭这项校验。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUx">
+    <style>
+      <fill id="fUx">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="byR">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>02 · 核心方法</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="byl">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>把提醒变成可复盘的数据，而非逐帧报警</p>
+        </content>
+      </shape>
+      <line id="byd" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="410" height="34" topLeftX="58" topLeftY="132" type="text" id="byn">
+        <content verticalAlign="top" fontSize="21" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>一段异常只形成一个可复盘时段</p>
+        </content>
+      </shape>
+      <line id="byb" startX="78" startY="250" endX="438.00138888620967" endY="250">
+        <border color="rgba(28, 34, 42, 1)"/>
+      </line>
+      <shape width="16" height="36" topLeftX="74" topLeftY="232" presetHandlers="0" type="rect" id="byz">
+        <fill>
+          <fillColor color="rgba(122, 32, 44, 1)"/>
+        </fill>
+        <border color="rgba(122, 32, 44, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="16" height="36" topLeftX="414" topLeftY="232" presetHandlers="0" type="rect" id="byq">
+        <fill>
+          <fillColor color="rgba(122, 32, 44, 1)"/>
+        </fill>
+        <border color="rgba(122, 32, 44, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="110" height="28" topLeftX="56" topLeftY="192" type="text" id="byA">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>异常开始</p>
+        </content>
+      </shape>
+      <shape width="110" height="28" topLeftX="350" topLeftY="192" type="text" id="bys">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="right">
+          <p>异常结束</p>
+        </content>
+      </shape>
+      <shape width="360" height="82" topLeftX="76" topLeftY="292" type="text" id="byi">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>持续时间达到设定阈值后提醒</p>
+          <p>通知冷却独立控制提示频率</p>
+          <p>无人空档会闭合当前异常时段</p>
+        </content>
+      </shape>
+      <line id="byx" startX="503.99999999999994" startY="140" endX="503.99999999999994" endY="448.0016233723452">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="350" height="36" topLeftX="540" topLeftY="138" type="text" id="bym">
+        <content verticalAlign="top" fontSize="21" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>统一落库与统计口径</p>
+        </content>
+      </shape>
+      <shape width="350" height="208" topLeftX="540" topLeftY="188" type="text" id="byS">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>schema 2 保存有效帧、异常时段和场次状态。</p>
+          <p>仅已结束坐姿记录进入历史统计。</p>
+          <p>平均标准率按有效帧加权；无有效帧显示“—”。</p>
+          <p>SQLite 启用外键、WAL 与在线备份。</p>
+        </content>
+      </shape>
+      <line id="byG" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="byQ">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="byk">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>06 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="byp">
+      <content>
+        <p>提醒是否出现由异常持续时间决定，通知冷却只控制提示频率，二者不再混用。</p>
+        <p>同一段连续异常保存开始、结束、类型和严重程度，避免逐帧重复计数。</p>
+        <p>历史平均标准率按有效帧加权，无有效画面的场次不会显示虚假的满分。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUl">
+    <style>
+      <fill id="fUl">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bIc">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>03 · 软件演示</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bIO">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>监测页将“当前状态”和“本次记录”明确分开</p>
+        </content>
+      </shape>
+      <line id="bIf" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <img id="bIy" src="SjDkb2caDoxxCsxH1XacimCnnXd" width="528" height="330" topLeftX="216" topLeftY="126">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+      </img>
+      <shape width="820" height="24" topLeftX="70" topLeftY="464" type="text" id="bIN">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="center">
+          <p>图 1 · 当前实时监测页：预览、正式记录、指标与建议在同一屏内完成</p>
+        </content>
+      </shape>
+      <line id="bIC" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bIU">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="byX">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>07 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bII">
+      <content>
+        <p>左侧显示摄像头画面与骨架，右侧显示当前指标和可执行的动作建议。</p>
+        <p>只有点击开始记录后才累计本次统计，切到其他页面不会中断记录。</p>
+        <p>无人或未通过人脸入场校验时，不生成有效评分。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUf">
+    <style>
+      <fill id="fUf">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bCp">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>03 · 软件演示</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bCh">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>物体识别可播放、可定位，也能准确解释计数口径</p>
+        </content>
+      </shape>
+      <line id="bCM" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <img id="bCa" src="BUKKblThDo4gj8xKbkgc2JAanNb" width="570" height="299.25" topLeftX="56" topLeftY="144.38">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+      </img>
+      <shape width="570" height="24" topLeftX="56" topLeftY="464" type="text" id="bCz">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="center">
+          <p>图 2 · Qt 窗口实录中的汽车检测画面（汽车 71%）</p>
+        </content>
+      </shape>
+      <shape width="248" height="32" topLeftX="656" topLeftY="142" type="text" id="bCq">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>本地视频识别</p>
+        </content>
+      </shape>
+      <shape width="248" height="212" topLeftX="656" topLeftY="190" type="text" id="bCx">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>EfficientDet-Lite0</p>
+          <p>COCO 80 类，阈值 0.40</p>
+          <p>默认每两帧检测一次</p>
+          <p>支持暂停、拖动、继续</p>
+          <p>当前帧与累计统计分开展示</p>
+        </content>
+      </shape>
+      <shape width="248" height="52" topLeftX="656" topLeftY="420" type="text" id="bCZ">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>70 秒实录包含播放、暂停、四处拖动与继续。</p>
+        </content>
+      </shape>
+      <line id="bCJ" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bCu">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bCi">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>08 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bIH">
+      <content>
+        <p>这一页不是界面合成图，而是软件窗口真实录屏中的检测帧。</p>
+        <p>模型使用 COCO 80 类，画面显示类别和置信度，右栏区分当前帧与累计统计；另一帧把车辆误识别为手机，说明置信度不等于正确率。</p>
+        <p>演示中实际执行了暂停、多个位置拖动和继续，验证帧号与画面同步。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUs">
+    <style>
+      <fill id="fUs">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bIZ">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>03 · 软件演示</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bIJ">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>历史页回答“何时异常、持续多久、如何变化”</p>
+        </content>
+      </shape>
+      <line id="bIK" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <img id="bIe" src="VdLfb8io0o4OWvxpMvWcz1GEn0d" width="512" height="320" topLeftX="81" topLeftY="136">
+        <crop leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+        <border color="rgba(120, 132, 148, 1)" width="1"/>
+      </img>
+      <shape width="562" height="24" topLeftX="56" topLeftY="462" type="text" id="bIv">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="center">
+          <p>图 3 · 历史记录页：筛选、趋势、异常分布与详情</p>
+        </content>
+      </shape>
+      <line id="bIW" startX="650" startY="140" endX="650" endY="452.0016025599869">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="224" height="32" topLeftX="680" topLeftY="142" type="text" id="bIh">
+        <content verticalAlign="top" fontSize="21" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>复盘不依赖单一分数</p>
+        </content>
+      </shape>
+      <shape width="224" height="210" topLeftX="680" topLeftY="192" type="text" id="bIM">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>按近 7 / 30 / 90 天筛选</p>
+          <p>查看异常时段与场次详情</p>
+          <p>按有效帧计算平均标准率</p>
+          <p>无有效帧保留空值和断点</p>
+          <p>导出 CSV 或备份数据库</p>
+        </content>
+      </shape>
+      <line id="bIP" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bIL">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bIB">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>09 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bIg">
+      <content>
+        <p>记录页不仅显示总分，还提供趋势、异常分布和逐场次详情。</p>
+        <p>无有效画面的记录显示为空，趋势图保留断点而不是连成满分。</p>
+        <p>需要进一步分析时可以导出 CSV，需要迁移时可以备份数据库。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUe">
+    <style>
+      <fill id="fUe">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bNW">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>04 · 工程与发布</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bNz">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>发布不是导出 exe，而是可阻断的七步门禁</p>
+        </content>
+      </shape>
+      <line id="bNm" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="490" height="32" topLeftX="58" topLeftY="126" type="text" id="bNX">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>七步发布门禁</p>
+        </content>
+      </shape>
+      <shape width="30" height="28" topLeftX="60" topLeftY="166" type="text" id="bcc">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>1</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="166" type="text" id="bNv">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>运行全部 pytest 自动化测试</p>
+        </content>
+      </shape>
+      <line id="bNu" startX="74" startY="196" endX="74" endY="206.0498756211209">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="30" height="28" topLeftX="60" topLeftY="208" type="text" id="bNs">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>2</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="208" type="text" id="bNb">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>验证三份生产模型 SHA256</p>
+        </content>
+      </shape>
+      <line id="bcC" startX="73.99999999999997" startY="238" endX="73.99999999999997" endY="248.0498756211209">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="30" height="28" topLeftX="60" topLeftY="250" type="text" id="bNB">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>3</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="250" type="text" id="bNa">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>使用 PyInstaller 构建 onedir 应用</p>
+        </content>
+      </shape>
+      <line id="bNR" startX="74" startY="280" endX="74" endY="290.0498756211209">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="30" height="28" topLeftX="60" topLeftY="292" type="text" id="bNd">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>4</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="292" type="text" id="bcI">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>在隔离用户目录运行打包后自检</p>
+        </content>
+      </shape>
+      <line id="bNL" startX="74" startY="322" endX="74" endY="332.0498756211209">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="30" height="28" topLeftX="60" topLeftY="334" type="text" id="bNJ">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>5</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="334" type="text" id="bNx">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>在中文用户目录再次运行自检</p>
+        </content>
+      </shape>
+      <line id="bNQ" startX="74" startY="364" endX="74" endY="374.0498756211209">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="30" height="28" topLeftX="60" topLeftY="376" type="text" id="bcN">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>6</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="376" type="text" id="bNe">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>生成便携 ZIP 与完整代码 ZIP</p>
+        </content>
+      </shape>
+      <line id="bNM" startX="74" startY="406" endX="74" endY="416.0498756211209">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="30" height="28" topLeftX="60" topLeftY="418" type="text" id="bNA">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center" wrap="false">
+          <p>7</p>
+        </content>
+      </shape>
+      <shape width="420" height="30" topLeftX="102" topLeftY="418" type="text" id="bNS">
+        <content verticalAlign="top" fontSize="17" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>生成发布清单与文件 SHA256</p>
+        </content>
+      </shape>
+      <line id="bcf" startX="548" startY="134" endX="548" endY="458.00154320620146">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="320" height="32" topLeftX="580" topLeftY="132" type="text" id="bNP">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>最近一次发布结果</p>
+        </content>
+      </shape>
+      <table id="bNZ" width="320" height="214" topLeftX="580" topLeftY="182">
+        <colgroup>
+          <col span="2" width="160"/>
+        </colgroup>
+        <tr height="40">
+          <td id="bNh">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>项目</p>
+            </content>
+          </td>
+          <td id="bNp">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>结果</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="58">
+          <td id="bNl">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>自动化测试</p>
+            </content>
+          </td>
+          <td id="bcO">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>39 项通过</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="58">
+          <td id="bNg">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>隔离 / 中文路径</p>
+            </content>
+          </td>
+          <td id="bNi">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>selftest 通过</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="58">
+          <td id="bNG">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>便携包 / 代码包</p>
+            </content>
+          </td>
+          <td id="bNk">
+            <content fontSize="16" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>164.38 / 23.63 MiB</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <shape width="320" height="48" topLeftX="580" topLeftY="420" type="text" id="bNq">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>任一步失败都会停止后续交付；最终课程封装前会重新生成代码包。</p>
+        </content>
+      </shape>
+      <line id="bNn" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bcy">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bNK">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>10 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bcU">
+      <content>
+        <p>发布流程把测试、模型校验、构建、隔离自检、中文路径自检和哈希清单串成一个门禁。</p>
+        <p>最近一次完整发布通过 39 项测试，两类打包后自检均通过。</p>
+        <p>当前清单中的代码包早于部分课程工具，因此最终提交前会重新执行发布，而不是复用旧包。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUQ">
+    <style>
+      <fill id="fUQ">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bCO">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>04 · 测试与证据</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bCr">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>测试证据区分自动化、真实运行与待验收场景</p>
+        </content>
+      </shape>
+      <line id="bCF" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <table id="bCE" width="864" height="324" topLeftX="48" topLeftY="128">
+        <colgroup>
+          <col span="1" width="190"/>
+          <col span="1" width="350"/>
+          <col span="1" width="324"/>
+        </colgroup>
+        <tr height="40">
+          <td id="bCU">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>证据层级</p>
+            </content>
+          </td>
+          <td id="bCH">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>实际材料</p>
+            </content>
+          </td>
+          <td id="bCo">
+            <fill>
+              <fillColor color="rgba(28, 34, 42, 1)"/>
+            </fill>
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+              <p>当前结果</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="52">
+          <td id="bCw">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>自动化与发布</p>
+            </content>
+          </td>
+          <td id="bCP">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>pytest、隔离 selftest、中文路径 selftest</p>
+            </content>
+          </td>
+          <td id="bCv">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>39 项通过；两类自检通过</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="64">
+          <td id="bCN">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>真实摄像头基线</p>
+            </content>
+          </td>
+          <td id="bCV">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>30 秒测试，实际 35.719 秒</p>
+            </content>
+          </td>
+          <td id="bCt">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>31 FPS；P50/P95 31.0/46.5 ms；错误 0</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="52">
+          <td id="bCT">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>无人场景</p>
+            </content>
+          </td>
+          <td id="bCK">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>约 10 分钟空房间实测</p>
+            </content>
+          </td>
+          <td id="bCB">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>valid_frames=0；提醒 0</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="52">
+          <td id="bCC">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>物体真实实录</p>
+            </content>
+          </td>
+          <td id="bCD">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>Qt 窗口抓取，70.005 秒、699 帧</p>
+            </content>
+          </td>
+          <td id="bCY">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>含人物检测与播放控制；不是完整成片</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="64">
+          <td id="bCL">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>仍需实景验收</p>
+            </content>
+          </td>
+          <td id="bCg">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>真人纠正、多人交叉、遮挡、低光、断连、干净机器</p>
+            </content>
+          </td>
+          <td id="bCj">
+            <content fontSize="15" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+              <p>未获得完整证据，不宣称通过</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <shape width="850" height="22" topLeftX="54" topLeftY="470" type="text" id="bCe">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>基线内存峰值 268.301 MiB；长时测试在独立负载下串行重跑，结果以最终 JSON 为准。</p>
+        </content>
+      </shape>
+      <line id="bCW" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bCI">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bCc">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>11 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bNo">
+      <content>
+        <p>自动化测试覆盖核心状态、数据库、视频控制、线程收尾、模型和发布。</p>
+        <p>真实摄像头 30 秒基线达到 31 FPS，但这只是基线，不替代长时稳定性结论。</p>
+        <p>无人场景和物体实录已有证据；真人、极端环境和另一台干净机器仍按验收边界处理。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUI">
+    <style>
+      <fill id="fUI">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bIm">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>05 · 交付与复现</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bIa">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>程序、代码、文档和诊断材料形成同一交付链</p>
+        </content>
+      </shape>
+      <line id="bIz" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="390" height="34" topLeftX="58" topLeftY="132" type="text" id="bIq">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>课程材料与复现入口</p>
+        </content>
+      </shape>
+      <shape width="390" height="218" topLeftX="58" topLeftY="182" type="text" id="bIx">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>GestureIdentity-3.0.0-Windows.zip</p>
+          <p>完整软件代码.zip</p>
+          <p>软件开发文档.docx / 软件使用文档.docx</p>
+          <p>演示视频.mp4 / 答辩PPT.pptx</p>
+          <p>性能 JSON、发布日志与真实界面截图</p>
+        </content>
+      </shape>
+      <line id="bIs" startX="486.00000000000006" startY="136" endX="486.0000000000001" endY="450.0015923526503">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="382" height="34" topLeftX="522" topLeftY="132" type="text" id="bIG">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>本地运行与问题定位</p>
+        </content>
+      </shape>
+      <shape width="382" height="218" topLeftX="522" topLeftY="182" type="text" id="bIn">
+        <content verticalAlign="top" fontSize="18" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>运行 exe --selftest 验证三模型与数据库</p>
+          <p>查看轮转日志并导出脱敏诊断包</p>
+          <p>模型缺失时显式下载并校验 SHA256</p>
+          <p>历史数据默认保存在本机用户目录</p>
+          <p>默认不保存原始摄像头画面</p>
+        </content>
+      </shape>
+      <shape width="846" height="42" topLeftX="58" topLeftY="432" type="text" id="bIu">
+        <content verticalAlign="top" fontSize="16" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left">
+          <p>成员姓名、学号、本人分工与心得由团队成员按真实经历填写，不从文件名推断。</p>
+        </content>
+      </shape>
+      <line id="bIi" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bIp">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bIA">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>12 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bIR">
+      <content>
+        <p>课程交付不仅包含可执行程序，还包含完整代码、开发与使用文档、演示和测试证据。</p>
+        <p>用户可通过 selftest、日志和诊断包定位运行问题，源码依赖与模型校验入口也随项目提供。</p>
+        <p>成员信息和心得必须由本人按真实分工补充，当前不替他们编造。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pUL">
+    <style>
+      <fill id="fUL">
+        <fillColor color="rgba(250, 250, 252, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="24" topLeftX="56" topLeftY="18" type="text" id="bct">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>05 · 总结</p>
+        </content>
+      </shape>
+      <shape width="848" height="52" topLeftX="56" topLeftY="48" type="text" id="bcw">
+        <content verticalAlign="top" fontSize="32" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>GestureIdentity：可信、可复现、可交付</p>
+        </content>
+      </shape>
+      <line id="bcP" startX="56" startY="108" endX="904.0005896224365" endY="108">
+        <border color="rgba(120, 132, 148, 0.45)" width="1"/>
+      </line>
+      <shape width="100" height="32" topLeftX="66" topLeftY="142" type="text" id="bcr">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>01</p>
+        </content>
+      </shape>
+      <shape width="700" height="50" topLeftX="188" topLeftY="136" type="text" id="bco">
+        <content verticalAlign="top" fontSize="25" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>可信：无人不评分，异常不重复，统计有统一口径</p>
+        </content>
+      </shape>
+      <line id="bcE" startX="66" startY="204" endX="894.0006038645141" endY="204">
+        <border color="rgba(120, 132, 148, 0.4)" width="1"/>
+      </line>
+      <shape width="100" height="32" topLeftX="66" topLeftY="238" type="text" id="bce">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>02</p>
+        </content>
+      </shape>
+      <shape width="700" height="50" topLeftX="188" topLeftY="232" type="text" id="bcj">
+        <content verticalAlign="top" fontSize="25" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>可用：监测、识别、历史、设置形成完整操作闭环</p>
+        </content>
+      </shape>
+      <line id="bcF" startX="66" startY="300" endX="894.0006038645141" endY="300">
+        <border color="rgba(120, 132, 148, 0.4)" width="1"/>
+      </line>
+      <shape width="100" height="32" topLeftX="66" topLeftY="334" type="text" id="bcY">
+        <content verticalAlign="top" fontSize="22" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>03</p>
+        </content>
+      </shape>
+      <shape width="700" height="50" topLeftX="188" topLeftY="328" type="text" id="bcL">
+        <content verticalAlign="top" fontSize="25" fontFamily="Microsoft YaHei" color="rgba(28, 34, 42, 1)" bold="true" lineSpacing="multiple:2" textAlign="left">
+          <p>可交付：模型可校验，发布可阻断，结果可复现</p>
+        </content>
+      </shape>
+      <shape width="828" height="40" topLeftX="66" topLeftY="432" type="text" id="bcV">
+        <content verticalAlign="top" fontSize="26" fontFamily="Microsoft YaHei" color="rgba(122, 32, 44, 1)" bold="true" lineSpacing="multiple:2" textAlign="center">
+          <p>谢谢各位老师，请批评指正。</p>
+        </content>
+      </shape>
+      <line id="bcD" startX="56" startY="500" endX="904.0005896224365" endY="500">
+        <border color="rgba(120, 132, 148, 0.35)" width="1"/>
+      </line>
+      <shape width="650" height="22" topLeftX="56" topLeftY="507" type="text" id="bcT">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="left" wrap="false">
+          <p>GestureIdentity 3.0.0 · 课程项目答辩</p>
+        </content>
+      </shape>
+      <shape width="54" height="22" topLeftX="850" topLeftY="507" type="text" id="bcK">
+        <content verticalAlign="top" fontSize="14" fontFamily="Microsoft YaHei" color="rgba(86, 94, 105, 1)" bold="false" lineSpacing="multiple:2" textAlign="right" wrap="false">
+          <p>13 / 13</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bcH">
+      <content>
+        <p>本项目的核心成果不是增加识别名词，而是建立从实时评估到历史复盘的可信闭环。</p>
+        <p>分层架构、统一模型管理和发布门禁让软件具备可维护、可复现的交付基础。</p>
+        <p>后续将按真实场景继续补齐真人、多人、低光和干净机器验收。我的汇报结束，谢谢各位老师。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>

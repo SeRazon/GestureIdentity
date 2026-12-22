@@ -1,0 +1,8 @@
+素材：person-bicycle-car-detection.mp4
+用途：GestureIdentity 本地物体识别功能验证、真实操作录屏和循环压力测试。
+来源：Intel IoT DevKit sample-videos
+原始地址：https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/person-bicycle-car-detection.mp4
+来源说明：https://www.intel.cn/content/www/cn/zh/support/articles/000055510/boards-and-kits/neural-compute-sticks.html
+获取日期：2026-12-13
+技术信息：H.264 / AAC，768×432，12 fps，约 53.9167 秒，6,031,199 字节。
+说明：仅作为检测输入素材，不作为真人坐姿准确率证据；最终使用时应保留本来源文件。
